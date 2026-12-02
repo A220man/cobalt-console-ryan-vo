@@ -40,6 +40,18 @@ export function Dashboard() {
     loadWindows()
   }, [])
 
+  // Keyboard status effect for mobile text input handling
+  // Calls the API to set keyboard status when keyboard visibility changes
+  useEffect(() => {
+    if (!isKeyboardVisible) { return }
+    // Use the first window's ID, or default if no windows loaded
+    const targetWindowId = windows.length > 0 ? windows[0].window_id : 'default-window'
+    const inputId = 'text-input-1'
+    const keyboardState = KeyboardState.VISIBLE
+    api.setKeyboardStatus(targetWindowId, inputId, true, keyboardState)
+      .catch(console.error)
+  }, [isKeyboardVisible, windows])
+
   return (
     <Layout>
       <section style={{ ...styles.page, paddingBottom: isKeyboardVisible ? keyboardHeight + 'px' : '0' }}>
