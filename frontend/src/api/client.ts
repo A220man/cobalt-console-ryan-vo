@@ -38,6 +38,20 @@ export interface WindowUpdate {
   height?: number
 }
 
+export enum KeyboardState {
+  SHOWING = 'showing',
+  HIDING = 'hiding',
+  VISIBLE = 'visible',
+  HIDDEN = 'hidden',
+  UNKNOWN = 'unknown',
+}
+
+export interface KeyboardStatusResponse {
+  input_id: string
+  is_focused: boolean
+  keyboard_state: KeyboardState
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: {
@@ -121,6 +135,14 @@ export const api = {
         method: 'POST',
       })) as MockableFn<
       (windowId: string) => Promise<WindowState>
+    >,
+
+    setKeyboardStatus: ((windowId: string, inputId: string, isFocused: boolean, keyboardState: string) =>
+      request<KeyboardStatusResponse>(`/windows/${encodeURIComponent(windowId)}/keyboard/status`, {
+        method: 'POST',
+        body: JSON.stringify({ input_id: inputId, is_focused: isFocused, keyboard_state: keyboardState }),
+      })) as MockableFn<
+      (windowId: string, inputId: string, isFocused: boolean, keyboardState: string) => Promise<KeyboardStatusResponse>
     >,
 
     delete: ((windowId: string) =>
