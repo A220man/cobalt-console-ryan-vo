@@ -135,6 +135,13 @@ class KeyboardStatusResponse(BaseModel):
     keyboard_state: KeyboardState
 
 
+class FocusTextInputRequest(BaseModel):
+    """Request to set focus on a text input for soft keyboard trigger."""
+    input_id: str = Field(..., min_length=1)
+    keyboard_state: KeyboardState = KeyboardState.SHOWING
+
+
+
 @router.post("/windows/{window_id}/keyboard/status", response_model=KeyboardStatusResponse)
 async def set_keyboard_status(
     window_id: str,
@@ -197,4 +204,20 @@ async def get_keyboard_status(
         input_id=text_input.input_id,
         is_focused=text_input.is_focused,
         keyboard_state=text_input.keyboard_state,
+    )
+
+@router.post("/windows/{window_id}/keyboard/focus", response_model=KeyboardStatusResponse)
+async def focus_text_input(
+    window_id: str,
+    focus_data: FocusTextInputRequest,
+    service: WindowService = Depends(get_window_service),
+) -> KeyboardStatusResponse:
+    """Set focus on a text input to trigger soft keyboard on mobile devices."""
+    result = await service.set_keyboard_status(
+        window_id, focus_data.input_id, True, focus_data.keyboard_state
+    )
+    return KeyboardStatusResponse(
+        input_id=result.input_id,
+        is_focused=result.is_focused,
+        keyboard_state=result.keyboard_state,
     )

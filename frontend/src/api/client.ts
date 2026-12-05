@@ -145,6 +145,14 @@ export const api = {
       (windowId: string, inputId: string, isFocused: boolean, keyboardState: string) => Promise<KeyboardStatusResponse>
     >,
 
+    focusTextInput: ((windowId: string, inputId: string, keyboardState: string = 'showing') =>
+      request<KeyboardStatusResponse>(`/windows/${encodeURIComponent(windowId)}/keyboard/focus`, {
+        method: 'POST',
+        body: JSON.stringify({ input_id: inputId, keyboard_state: keyboardState }),
+      })) as MockableFn<
+      (windowId: string, inputId: string, keyboardState?: string) => Promise<KeyboardStatusResponse>
+    >,
+
     delete: ((windowId: string) =>
       request<void>(`/windows/${encodeURIComponent(windowId)}`, {
         method: 'DELETE',
