@@ -138,6 +138,7 @@ class KeyboardStatusResponse(BaseModel):
 class FocusTextInputRequest(BaseModel):
     """Request to set focus on a text input for soft keyboard trigger."""
     input_id: str = Field(..., min_length=1)
+    is_focused: bool = True
     keyboard_state: KeyboardState = KeyboardState.SHOWING
 
 
@@ -214,7 +215,7 @@ async def focus_text_input(
 ) -> KeyboardStatusResponse:
     """Set focus on a text input to trigger soft keyboard on mobile devices."""
     result = await service.set_keyboard_status(
-        window_id, focus_data.input_id, True, focus_data.keyboard_state
+        window_id, focus_data.input_id, focus_data.is_focused, focus_data.keyboard_state
     )
     return KeyboardStatusResponse(
         input_id=result.input_id,
