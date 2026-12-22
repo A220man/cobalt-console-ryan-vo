@@ -319,3 +319,19 @@ async def test_keyboard_status_full_lifecycle(client: AsyncClient):
     data = response.json()
     assert data["is_focused"] == False
     assert data["keyboard_state"] == "hiding"
+
+@pytest.mark.asyncio
+async def test_focus_text_input(client: AsyncClient):
+    """Test focusing on a text input to trigger soft keyboard on mobile devices."""
+    await client.post("/api/v1/windows", json={"window_id": "kb-focus", "title": "Focus Test"})
+    
+    # Focus text input - this triggers the soft keyboard on mobile
+    response = await client.post(
+        "/api/v1/windows/kb-focus/keyboard/focus",
+        json={"input_id": "focus-input-1"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["input_id"] == "focus-input-1"
+    assert data["is_focused"] == True
+    assert data["keyboard_state"] == "showing"
