@@ -1,6 +1,13 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
+
+### Touch Support
+- Added test: `test_focus_text_input` for keyboard focus endpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
