@@ -60,7 +60,7 @@ Tests: `backend/app/tests/test_windows.py`, `frontend/src/pages/Dashboard.test.t
 
 ### touch-support — Touch Input Support for Mobile (Issue #3310)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Soft keyboard triggers for text inputs

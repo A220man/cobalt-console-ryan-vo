@@ -102,7 +102,7 @@
     {
       "id": "touch-support",
       "title": "Touch Input Support for Mobile (Issue #3310)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Soft keyboard triggers for text inputs",
         "Long-press context menus",
