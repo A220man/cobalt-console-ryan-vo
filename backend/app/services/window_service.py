@@ -1,5 +1,5 @@
 from typing import Optional
-from sqlalchemy import select, func
+from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.window import Window, WindowState, WindowCreate, WindowUpdate, WindowResponse, WindowListResponse, KeyboardState, TextInputInfo
